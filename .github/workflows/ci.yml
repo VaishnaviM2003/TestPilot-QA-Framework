@@ -23,16 +23,16 @@ jobs:
         image: mysql:8
         env:
           MYSQL_DATABASE: capstone
-          MYSQL_USER: capstone
-          MYSQL_PASSWORD: capstone_pw
-          MYSQL_ROOT_PASSWORD: root
+          MYSQL_USER: root
+          MYSQL_PASSWORD: Mysql@20
+          MYSQL_ROOT_PASSWORD: Mysql@20
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot || exit 1"
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pMysql@20 || exit 1"
           --health-interval=10s
           --health-timeout=5s
-          --health-retries=30
+          --health-retries=30 
 
     steps:
       - name: Checkout
@@ -56,21 +56,24 @@ jobs:
 
       - name: Create .env used by tests
         run: |
-          mkdir -p .venv
-          cat > .venv/.env <<'EOF'
+          cat > .env <<'EOF'
           MYSQL_HOST=127.0.0.1
           MYSQL_PORT=3306
           MYSQL_USER=root
           MYSQL_PASSWORD=Mysql@20
           MYSQL_DB=capstone
-          # any other app/test env goes here
+          JWT_SECRET=my_super_secret_key_1234567890
+          JWT_ALG=HS256
+          LLM_BACKEND=ollama
+          OLLAMA_HOST=http://127.0.0.1:11434
+          OLLAMA_MODEL=llama3.1:8b
           EOF
 
       - name: Wait for MySQL healthy (optional)
         if: ${{ job.services.mysql.outputs.health-status != '' }}
         run: |
           for i in {1..60}; do
-            if mysqladmin ping -h 127.0.0.1 -uroot -proot --silent; then
+            if mysqladmin ping -h 127.0.0.1 -uroot -pMysql@20 --silent; then
               echo "MySQL is up"; break
             fi
             echo "Waiting for MySQL... ($i)"
