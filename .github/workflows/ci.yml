@@ -60,8 +60,8 @@ jobs:
           cat > .venv/.env <<'EOF'
           MYSQL_HOST=127.0.0.1
           MYSQL_PORT=3306
-          MYSQL_USER=capstone
-          MYSQL_PASSWORD=capstone_pw
+          MYSQL_USER=root
+          MYSQL_PASSWORD=Mysql@20
           MYSQL_DB=capstone
           # any other app/test env goes here
           EOF
