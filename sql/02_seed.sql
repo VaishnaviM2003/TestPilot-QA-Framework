@@ -3,8 +3,8 @@ USE capstone;
 START TRANSACTION;
 INSERT INTO users (username, email, password_hash, role)
 VALUES
-  ('admin', 'admin@example.com', '$2b$12$replace_me_bcrypt', 'admin'),
-  ('qa',    'qa@example.com',    '$2b$12$replace_me_bcrypt', 'tester')
+  ('admin', 'admin@example.com', '$2b$12$ufvijoKGPE0I4S40CsvvE.OQMu/rxC.YjDCKZOLru/mXR4pd/0hqS', 'admin'),
+  ('qa',    'qa@example.com',    '$2b$12$v.wNCT/A6eq9akaa00WSausemPhsXeo6Nql4rxDqrnEBB/Mfxz7Dm', 'tester')
 ON DUPLICATE KEY UPDATE username = VALUES(username);
 
 INSERT INTO customers (name, email, phone, status)

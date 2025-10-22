@@ -1,6 +1,6 @@
 """Security helpers: password hashing and (optional) JWT generation."""
 from __future__ import annotations
-from typing import Final
+from typing import Final, Optional
 import os, datetime as dt
 from passlib.context import CryptContext
 from jose import jwt, JWTError
