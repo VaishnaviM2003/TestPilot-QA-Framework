@@ -78,14 +78,23 @@ jobs:
             sleep 2
           done
 
-      # If you have schema SQL or alembic migrations, initialize DB here.
-      # - name: Initialize DB schema (edit to your repo)
-      #   run: |
-      #     mysql -h 127.0.0.1 -uroot -proot capstone < db/schema.sql
-      #
-      # - name: Seed admin password (bcrypt)
-      #   run: |
-      #     python scripts/seed_admin_password.py
+      # 7️⃣ Initialize DB schema and seed data
+      - name: Initialize DB schema and seed data
+        run: |
+          for f in sql/00_create_database.sql \
+                   sql/01_schema_mysql.sql \
+                   sql/02_seed.sql \
+                   sql/03_views.sql \
+                   sql/04c_procedures_txless.sql \
+                   sql/05_triggers.sql; do
+            echo "Running $f"
+            mysql -h 127.0.0.1 -uroot -pMysql@20 < $f
+          done
+
+      # 8️⃣ Verify DB schema
+      - name: Verify schema initialized
+        run: |
+          mysql -h 127.0.0.1 -uroot -pMysql@20 -e "USE capstone; SHOW TABLES;"
 
       - name: Run Unit/API tests with coverage + Allure
         run: |
