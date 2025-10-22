@@ -1,0 +1,1 @@
+{"uuid": "0fa71b7d-2b06-472f-9d8f-0d3836a10392", "befores": [{"name": "pytestbdd_stepdef_when_I POST \"{path}\" with username_or_email \"{user}\" and password \"{pwd}\"", "status": "passed", "start": 1761129249434, "stop": 1761129249434}], "start": 1761129249434, "stop": 1761129249645}

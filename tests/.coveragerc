@@ -1,0 +1,12 @@
+# tests/.coveragerc
+[run]
+branch = True
+omit =
+    */site-packages/*
+    */tests/*
+    app/__init__.py
+
+[report]
+fail_under = 75
+show_missing = True
+skip_covered = True

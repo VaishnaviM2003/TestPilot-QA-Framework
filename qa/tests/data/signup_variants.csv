@@ -1,0 +1,4 @@
+email,password,expect
+valid+1@example.com,StrongP@ss1,success
+existing@example.com,StrongP@ss1,error_existing
+bad,short,validation_error

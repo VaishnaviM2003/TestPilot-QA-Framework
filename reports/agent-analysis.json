@@ -1,0 +1,57 @@
+{
+  "analysis": {
+    "summary": {
+      "total": 86,
+      "failed": 0,
+      "passed": 73,
+      "skipped": 1
+    },
+    "items": []
+  },
+  "suggestions": {
+    "scenarios": [
+      "Search with special chars - verify sanitization",
+      "Add to cart from hover overlay - overlay stability",
+      "Signup with existing email - error banner",
+      "Checkout as guest - mandatory fields validation",
+      "Filter by category + price - combined filters",
+      "Pagination on products page - next/prev logic"
+    ],
+    "edge_cases": [
+      "Very long names/addresses in forms",
+      "Unicode input in search/login",
+      "Network-throttled loading for images"
+    ],
+    "data_sets": [
+      {
+        "name": "signup_variants",
+        "columns": [
+          "email",
+          "password",
+          "expect"
+        ],
+        "rows": [
+          [
+            "valid+1@example.com",
+            "StrongP@ss1",
+            "success"
+          ],
+          [
+            "existing@example.com",
+            "StrongP@ss1",
+            "error_existing"
+          ],
+          [
+            "bad",
+            "short",
+            "validation_error"
+          ]
+        ]
+      }
+    ],
+    "watchlist": [
+      "Dynamic modals on Products page (hover overlays can be flaky)",
+      "3rd-party CDNs for images (timeouts in headless CI)"
+    ]
+  }
+}
