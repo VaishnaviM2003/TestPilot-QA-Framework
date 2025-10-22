@@ -6,7 +6,7 @@ from sqlalchemy.engine import URL
 from passlib.context import CryptContext
 
 # Load .env from .venv first, override OS env
-if not load_dotenv(dotenv_path=os.path.join(os.getcwd(), ".venv", ".env"), override=True):
+if not load_dotenv(dotenv_path=os.path.join(os.getcwd(), ".env"), override=True):
     print("⚠️  .venv/.env not found; falling back to OS env", file=sys.stderr)
 
 MYSQL_HOST = os.getenv("MYSQL_HOST", "127.0.0.1").strip()

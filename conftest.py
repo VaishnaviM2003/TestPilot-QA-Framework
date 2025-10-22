@@ -26,7 +26,7 @@ from sqlalchemy.engine import URL
 from fastapi.testclient import TestClient
 
 # Load env (same as app)
-load_dotenv(dotenv_path=os.path.join(os.getcwd(), ".venv", ".env"))
+load_dotenv(dotenv_path=os.path.join(os.getcwd(), ".env"))
 
 # Import app objects AFTER sys.path fix and env load
 from app.db import get_db
