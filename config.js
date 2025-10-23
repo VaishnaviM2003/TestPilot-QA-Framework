@@ -1,9 +1,4 @@
-/**
- * Capstone Selenium + AI Agents Project Configuration
- * ----------------------------------------------------
- * This JS config mirrors Playwright-style structure but for our Pytest + Selenium + Allure setup.
- * It defines browser settings, retries, parallel workers, and integrated AI agents (non-LLM).
- */
+
 
 module.exports = {
   project: {
