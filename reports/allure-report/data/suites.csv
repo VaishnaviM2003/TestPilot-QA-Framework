@@ -1,0 +1,67 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"
+    Data-driven signup flow:
+      - success: reaches 'Enter Account Information'
+      - error_existing: shows 'Email Address already exist'
+      - validation_error: either shows inline validation OR remains on signup/login page
+    ","8708","test_signup_variants[valid+1@example.com->success]","qa.tests","2025-10-25","passed","2025-10-25","","test_signup_variants","",""
+"","268","test_login_invalid_credentials","tests.api","2025-10-22","passed","2025-10-22","","test_auth_api","",""
+"
+    Data-driven signup flow:
+      - success: reaches 'Enter Account Information'
+      - error_existing: shows 'Email Address already exist'
+      - validation_error: either shows inline validation OR remains on signup/login page
+    ","59507","test_signup_variants[existing@example.com->error_existing]","qa.tests","2025-10-25","passed","2025-10-25","","test_signup_variants","",""
+"","62","test_metrics_summary","tests.api","2025-10-22","passed","2025-10-22","","test_metrics_api","",""
+"","16","test_orders_by_day","tests.api","2025-10-22","passed","2025-10-22","","test_metrics_api","",""
+"","8982","test_js_alert_demo","qa.tests","2025-10-25","passed","2025-10-25","","test_alerts","",""
+"","28454","test_product_search_basic","qa.tests","2025-10-25","passed","2025-10-25","","test_add_customer","",""
+"
+    Data-driven signup flow:
+      - success: reaches 'Enter Account Information'
+      - error_existing: shows 'Email Address already exist'
+      - validation_error: either shows inline validation OR remains on signup/login page
+    ","17433","test_signup_variants[bad->validation_error]","qa.tests","2025-10-25","passed","2025-10-25","","test_signup_variants","",""
+"
+    Goal: Demonstrate mouse-hover behavior over product cards on /products.
+
+    In headless runs some sites don't render CSS :hover overlays.
+    Strategy:
+      - Scroll card into view
+      - Try ActionChains hover
+      - Try JS mouseover fallback
+      - If overlay still not visible, click through to product details as a fallback
+        and assert we navigated there (still proves card is interactive).
+    ","13352","test_mouse_hover_overlay","qa.tests","2025-10-25","passed","2025-10-25","","test_hover_add_to_cart_overlay","",""
+"","59977","test_product_search_basic","qa.tests","2025-10-25","passed","2025-10-25","","test_search_customer","",""
+"","699","test_hash_and_verify_roundtrip[\u77ed\u5bc6\u7801]","tests.unit","2025-10-22","passed","2025-10-22","","test_security_unit","",""
+"","706","test_hash_and_verify_roundtrip[admin123]","tests.unit","2025-10-22","passed","2025-10-22","","test_security_unit","",""
+"","10288","test_window_and_multiple_windows","qa.tests","2025-10-25","passed","2025-10-25","","test_window_handling","",""
+"","9","test_list_products","tests.api","2025-10-22","passed","2025-10-22","","test_products_api","",""
+"","122553","test_broken_links_on_home","qa.tests","2025-10-25","passed","2025-10-25","","test_broken_links","",""
+"","0","test_signup_new_customer","","2025-10-21","skipped","2025-10-21","","","",""
+"","762","test_hash_and_verify_roundtrip[P@ssw0rd!]","tests.unit","2025-10-22","passed","2025-10-22","","test_security_unit","",""
+"","12","test_top_products","tests.api","2025-10-22","passed","2025-10-22","","test_metrics_api","",""
+"C:\Users\Vaishnavi M\Capstone\tests\bdd\features\login.feature: Successful and unsuccessful login","278","test_successful_and_unsuccessful_login[admin-wrongpass-401]","tests.bdd.steps","2025-10-22","passed","2025-10-22","","test_bdd_login_steps","",""
+"","24","test_create_order_and_rollback[2]","tests.api","2025-10-22","passed","2025-10-22","","test_orders_api","",""
+"","124","test_create_order_and_rollback[1]","tests.api","2025-10-22","passed","2025-10-22","","test_orders_api","",""
+"","1","test_verify_password_wrong_type_raises","tests.unit","2025-10-22","passed","2025-10-22","","test_security_unit","",""
+"","418","test_login_success","tests.api","2025-10-22","passed","2025-10-22","","test_auth_api","",""
+"C:\Users\Vaishnavi M\Capstone\tests\bdd\features\login.feature: Successful and unsuccessful login","226","test_successful_and_unsuccessful_login[admin-admin123-200]","tests.bdd.steps","2025-10-22","passed","2025-10-22","","test_bdd_login_steps","",""
+"","23776","test_signup_new_customer","qa.tests","2025-10-21","passed","2025-10-21","","test_add_customer","",""
+"","3996","test_file_upload_send_keys","qa.tests","2025-10-25","passed","2025-10-25","","test_file_upload","",""
+"
+    Robust scroll test:
+      - Try /products first; if it's slow/unreachable, fall back to /
+      - If both fail within a short window, SKIP (do not fail build for transient net)
+      - Exercise BasePage.scroll_to_bottom() and scroll_to_top() to validate JS executor
+    ","12829","test_js_scroll","qa.tests","2025-10-25","passed","2025-10-25","","test_scroll","",""
+"","129953","test_navigation_commands","qa.tests","2025-10-25","passed","2025-10-25","","test_navigation","",""
+"
+    Using Test Doubles: force decode to return None like an expired token
+    ","10","test_me_with_expired_token_using_double","tests.api","2025-10-22","passed","2025-10-22","","test_auth_api","",""
+"
+    Negative login: use bogus creds, expect the inline error
+    'Your email or password is incorrect!' to appear.
+    Test is resilient for CI (explicit wait on the banner).
+    ","23432","test_login_negative_invalid_creds","qa.tests","2025-10-25","passed","2025-10-25","","test_login","",""

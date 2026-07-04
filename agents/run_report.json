@@ -53,20 +53,5 @@
       "Dynamic modals on Products page (hover overlays can be flaky)",
       "3rd-party CDNs for images (timeouts in headless CI)"
     ]
-  },
-  "crawl": {
-    "discovered": 10
-  },
-  "generate": {
-    "created": [],
-    "skipped": []
-  },
-  "apply": {
-    "created_or_updated": [],
-    "skipped_existing": [
-      "C:\\Users\\Vaishnavi M\\Capstone\\qa\\tests\\data\\signup_variants.csv",
-      "C:\\Users\\Vaishnavi M\\Capstone\\qa\\tests\\test_signup_variants.py",
-      "C:\\Users\\Vaishnavi M\\Capstone\\qa\\tests\\test_search_customer.py"
-    ]
   }
 }
